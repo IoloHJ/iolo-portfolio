@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Iolo Jones | Software Developer{% endblock %}</title>
+
+    <meta
+        name="description"
+        content="{% block meta_description %}Iolo Jones — Software Developer specialising in Python, Django, SQL, APIs, automation and web development.{% endblock %}"
+    >
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+
+    <header class="site-header">
+
+        <nav class="navbar">
+
+
+            <a href="{% url 'home' %}" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>
+                Iolo
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{% url 'home' %}"
+                   class="nav-link {% block nav_home %}{% endblock %}">
+                    Home
+                </a>
+
+                <a href="{% url 'about' %}"
+                   class="nav-link {% block nav_about %}{% endblock %}">
+                    About
+                </a>
+
+                <a href="{% url 'experience' %}"
+                   class="nav-link {% block nav_experience %}{% endblock %}">
+                    Experience
+                </a>
+
+                <a href="{% url 'skills' %}"
+                   class="nav-link {% block nav_skills %}{% endblock %}">
+                    Skills
+                </a>
+
+                <a href="{% url 'project_list' %}"
+                   class="nav-link {% block nav_projects %}{% endblock %}">
+                    Projects
+                </a>
+
+                <a href="{% url 'contact' %}"
+                   class="nav-link {% block nav_contact %}{% endblock %}">
+                    Contact
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a
+                    href="https://github.com/IoloHJ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="github-link"
+                >
+                    GitHub
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/iolo-jones-2868b3409/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="linkedin-link"
+                >
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+            <button
+                class="mobile-menu-button"
+                id="mobile-menu-button"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </nav>
+
+        <!-- Mobile navigation -->
+
+        <div class="mobile-nav" id="mobile-nav">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'experience' %}">Experience</a>
+            <a href="{% url 'skills' %}">Skills</a>
+            <a href="{% url 'project_list' %}">Projects</a>
+            <a href="{% url 'contact' %}">Contact</a>
+
+            <div class="mobile-nav-divider"></div>
+
+            <a
+                href="https://github.com/IoloHJ"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+
+            <a
+                href="https://www.linkedin.com/in/iolo-jones-2868b3409/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                LinkedIn
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        {% if messages %}
+            <div class="messages-container">
+
+                {% for message in messages %}
+
+                    <div class="message message-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+        {% endif %}
+
+
+        {% block content %}
+
+
+        {% endblock %}
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="{% url 'home' %}" class="footer-logo">
+                    &lt;Iolo /&gt;
+                </a>
+
+                <p>
+                    Software Developer building web applications,
+                    APIs, databases and automation.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Navigation</h3>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'experience' %}">Experience</a>
+                <a href="{% url 'skills' %}">Skills</a>
+                <a href="{% url 'project_list' %}">Projects</a>
+                <a href="{% url 'contact' %}">Contact</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Connect</h3>
+
+                <a
+                    href="https://github.com/IoloHJ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/iolo-jones-2868b3409/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © {% now "Y" %} Iolo Jones.
+                Built with Python & Django.
+            </p>
+
+            <p>
+                Python · Django · SQL · APIs · Git · Docker
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

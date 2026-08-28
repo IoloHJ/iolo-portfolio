@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}
+Iolo Jones | Software Developer
+{% endblock %}
+
+{% block nav_home %}
+active
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <p class="hero-intro">
+            SOFTWARE DEVELOPER
+        </p>
+
+        <h1>
+            Building practical
+            <span>software solutions.</span>
+        </h1>
+
+        <p class="hero-description">
+            I'm Iolo Jones, a Software Developer focused on
+            Python, Django, SQL, APIs, automation and
+            business applications.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{% url 'project_list' %}">
+                View My Projects
+            </a>
+
+            <a href="{% url 'about' %}">
+                About Me
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <p class="section-label">
+                What I Build
+            </p>
+
+            <h2 class="section-title">
+                Software that solves
+                real problems.
+            </h2>
+
+            <p class="section-description">
+                From internal business applications and
+                reporting systems to APIs, automation and
+                integrations.
+            </p>
+
+        </div>
+
+
+        <div class="card-grid">
+
+
+            <article class="card">
+
+                <div class="project-icon">
+                    PY
+                </div>
+
+                <h3>
+                    Python Development
+                </h3>
+
+                <p>
+                    Backend applications, automation,
+                    API integrations and data processing.
+                </p>
+
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Django</span>
+                    <span class="tech-tag">Flask</span>
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="project-icon">
+                    DB
+                </div>
+
+                <h3>
+                    Data & SQL
+                </h3>
+
+                <p>
+                    Database design, complex queries,
+                    reporting and business intelligence.
+                </p>
+
+                <div class="tech-tags">
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">SQL Server</span>
+                    <span class="tech-tag">SQL</span>
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="project-icon">
+                    API
+                </div>
+
+                <h3>
+                    APIs & Integrations
+                </h3>
+
+                <p>
+                    Connecting systems and building
+                    practical integrations around real
+                    business requirements.
+                </p>
+
+                <div class="tech-tags">
+                    <span class="tech-tag">REST</span>
+                    <span class="tech-tag">JSON</span>
+                    <span class="tech-tag">OAuth</span>
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <p class="section-label">
+                Development
+            </p>
+
+            <h2 class="section-title">
+                How I work.
+            </h2>
+
+        </div>
+
+
+        <div class="terminal">
+
+            <div class="terminal-header">
+
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+
+                <span class="terminal-title">
+                    iolo@developer ~
+                </span>
+
+            </div>
+
+            <div class="terminal-body">
+
+                <div>
+                    <span class="terminal-prompt">$</span>
+                    git clone iolo-portfolio
+                </div>
+
+                <div>
+                    <span class="terminal-prompt">$</span>
+                    python manage.py runserver
+                </div>
+
+                <div>
+                    <span class="terminal-prompt">$</span>
+                    developing...
+                </div>
+
+                <br>
+
+                <div>
+                    ✓ API integration
+                </div>
+
+                <div>
+                    ✓ Database design
+                </div>
+
+                <div>
+                    ✓ Automated processes
+                </div>
+
+                <div>
+                    ✓ Business applications
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
